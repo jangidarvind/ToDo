@@ -1,9 +1,8 @@
 // Command Deck — data model
 //
-// LOCAL DEV uses SQLite (zero setup, file at prisma/dev.db).
-// FOR VERCEL: change `provider = "sqlite"` to `provider = "postgresql"`
-// and point DATABASE_URL at a Vercel Postgres / Neon connection string.
-// Nothing else changes — the app code is identical for both.
+// Uses PostgreSQL (Vercel Postgres / Neon). Set DATABASE_URL to your Postgres
+// connection string in .env (local) and in Vercel's env vars (production).
+// The same URL works for both, so your Mac and phone share one database.
 
 generator client {
   provider = "prisma-client-js"
@@ -13,7 +12,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
