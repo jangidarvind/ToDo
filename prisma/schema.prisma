@@ -1,0 +1,58 @@
+// Command Deck — data model
+//
+// LOCAL DEV uses SQLite (zero setup, file at prisma/dev.db).
+// FOR VERCEL: change `provider = "sqlite"` to `provider = "postgresql"`
+// and point DATABASE_URL at a Vercel Postgres / Neon connection string.
+// Nothing else changes — the app code is identical for both.
+
+generator client {
+  provider = "prisma-client-js"
+  // "native" runs locally; "rhel-openssl-3.0.x" is Vercel's serverless runtime.
+  // Including both means the same client works in dev and on Vercel.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Day {
+  id   String @id @default(cuid())
+  // Local calendar date, "YYYY-MM-DD". One row per day. This is the source of truth for rollover.
+  date String @unique
+
+  // CAT Study — 3 checkable blocks
+  cat1 Boolean @default(false)
+  cat2 Boolean @default(false)
+  cat3 Boolean @default(false)
+
+  // Job Search — counters (target 10 each)
+  apps    Int @default(0)
+  jobmsgs Int @default(0)
+
+  // Digitalyz Growth
+  salesnav  Int     @default(0)
+  coldemail Boolean @default(false)
+
+  // Skill Building
+  skill     Boolean @default(false)
+  skillNote String  @default("")
+
+  // Startup Ideation
+  startup     Boolean @default(false)
+  startupNote String  @default("")
+
+  // Carry-forward mechanism
+  notesForTomorrow String @default("") // written today, surfaces at top of the NEXT day
+  carriedOver      String @default("") // snapshot of the previous day's notesForTomorrow, shown today
+
+  // Whether the user explicitly tapped "complete". Completion is ALSO derived from
+  // the fields (see lib/logic.ts) — this flag just records an explicit acknowledgement.
+  completed Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date])
+}
