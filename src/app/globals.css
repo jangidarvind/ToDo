@@ -3,6 +3,30 @@
 @tailwind utilities;
 
 :root {
+  /* Light theme — the default look. */
+  color-scheme: light;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #edf0f4;
+  --border: #dde2ea;
+  --text: #1b1f27;
+  --text-muted: #667085;
+  --accent: #bf7a1e;
+  --accent-dim: #f8eed7;
+  --success: #2e9e5e;
+  --success-dim: #e5f4ec;
+  --danger: #c1503f;
+  --on-success: #ffffff;
+  --now-marker: #1b1f27;
+  --seg-active: #1b1f27;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --font-head: -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  /* Dark theme — the original command-deck palette. */
+  color-scheme: dark;
   --bg: #12151a;
   --surface: #191d24;
   --surface-2: #20252e;
@@ -14,8 +38,10 @@
   --success: #5fbf88;
   --success-dim: #1f3329;
   --danger: #d9705f;
-  --font-head: -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --on-success: #0d140f;
+  --now-marker: #ffffff;
+  --seg-active: #ffffff;
+  --shadow: none;
 }
 
 * {
@@ -81,6 +107,7 @@ header {
   padding: 10px 16px;
   text-align: center;
   min-width: 110px;
+  box-shadow: var(--shadow);
 }
 .streak-badge .num {
   font-family: var(--font-mono);
@@ -143,6 +170,7 @@ header {
   border-radius: 12px;
   padding: 16px 18px 14px;
   margin-bottom: 16px;
+  box-shadow: var(--shadow);
 }
 .timeline .tl-label {
   font-family: var(--font-mono);
@@ -178,15 +206,15 @@ header {
   filter: brightness(1.15);
 }
 .tl-seg.active {
-  box-shadow: inset 0 0 0 2px #fff;
+  box-shadow: inset 0 0 0 2px var(--seg-active);
 }
 .tl-now {
   position: absolute;
   top: -4px;
   bottom: -4px;
   width: 2px;
-  background: #fff;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  background: var(--now-marker);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--now-marker) 55%, transparent);
   pointer-events: none;
 }
 .tl-now::after {
@@ -198,7 +226,7 @@ header {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--now-marker);
 }
 .tl-legend {
   display: flex;
@@ -230,6 +258,7 @@ header {
   display: flex;
   align-items: center;
   gap: 14px;
+  box-shadow: var(--shadow);
 }
 .now-callout .pulse {
   width: 10px;
@@ -294,6 +323,7 @@ header {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px 18px 16px;
+  box-shadow: var(--shadow);
 }
 .card-head {
   display: flex;
@@ -345,7 +375,7 @@ header {
 }
 .check-row input:checked + .box::after {
   content: "✓";
-  color: #0d140f;
+  color: var(--on-success);
   font-size: 12px;
   font-weight: 800;
 }
@@ -474,7 +504,7 @@ textarea.note:disabled {
 }
 .badge.done {
   background: var(--success);
-  color: #0d1f14;
+  color: var(--on-success);
   border-color: var(--success);
 }
 
@@ -517,6 +547,7 @@ textarea.note:disabled {
   padding: 14px 16px;
   cursor: pointer;
   transition: border-color 0.15s;
+  box-shadow: var(--shadow);
 }
 .hist-row:hover {
   border-color: var(--accent);
@@ -630,4 +661,190 @@ textarea.note:disabled {
   font-size: 13px;
   padding: 40px 0;
   text-align: center;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  transition: all 0.15s;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth the flip between themes on the main surfaces */
+body,
+.card,
+.timeline,
+.now-callout,
+.streak-badge,
+.nav-link,
+.theme-toggle,
+.footer-bar,
+.carry-banner,
+.rest-banner,
+.hist-row,
+textarea.note,
+.counter-controls button,
+.box {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Kill the grey tap flash on iOS/Android for interactive elements */
+button,
+a,
+label,
+.tl-seg,
+.hist-row {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================
+   MOBILE — everything below tunes the deck for one-handed phone use
+   ============================================================ */
+@media (max-width: 640px) {
+  body {
+    padding: 20px 14px 56px;
+  }
+
+  /* Header stacks: title on top, controls spread on their own row */
+  header {
+    align-items: stretch;
+    gap: 16px;
+  }
+  .title-block h1 {
+    font-size: 25px;
+  }
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-link {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 16px;
+  }
+  .streak-badge {
+    min-width: 96px;
+    padding: 8px 14px;
+  }
+
+  /* Timeline: drop the cramped inline labels, lean on the legend below */
+  .tl-track {
+    height: 40px;
+  }
+  .tl-seg {
+    font-size: 0;
+  }
+  .tl-legend {
+    gap: 10px 14px;
+    font-size: 12px;
+  }
+
+  /* "Right now" wraps the time onto its own line so nothing gets clipped */
+  .now-callout {
+    flex-wrap: wrap;
+  }
+  .now-callout .now-body {
+    flex: 1 1 auto;
+  }
+  .now-callout .now-task {
+    font-size: 17px;
+  }
+  .now-callout .now-time {
+    margin-left: 22px;
+    width: 100%;
+    font-size: 13px;
+  }
+
+  /* Bigger tap targets for checks + counters */
+  .check-row {
+    padding: 11px 0;
+    font-size: 15px;
+    gap: 12px;
+  }
+  .box {
+    width: 22px;
+    height: 22px;
+  }
+  .check-row input:checked + .box::after {
+    font-size: 14px;
+  }
+  .counter-row {
+    padding: 11px 0;
+  }
+  .counter-row .c-lbl {
+    font-size: 15px;
+  }
+  .counter-controls {
+    gap: 12px;
+  }
+  .counter-controls button {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .counter-val {
+    min-width: 56px;
+    font-size: 15px;
+  }
+
+  /* 16px inputs stop iOS from auto-zooming on focus */
+  textarea.note {
+    font-size: 16px;
+    min-height: 52px;
+  }
+  .tomorrow-card textarea.note {
+    min-height: 84px;
+  }
+
+  .card {
+    padding: 16px 15px 14px;
+  }
+  .card-head h2 {
+    font-size: 15px;
+  }
+
+  /* History rows: counts move under the title instead of overflowing */
+  .hist-date {
+    min-width: 0;
+  }
+  .hist-counts {
+    margin-left: 0;
+    width: 100%;
+    text-align: left;
+    order: 3;
+  }
+
+  .footer-bar {
+    gap: 10px;
+  }
+  .badge {
+    flex: 1 1 auto;
+    text-align: center;
+  }
 }

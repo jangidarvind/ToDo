@@ -1,9 +1,11 @@
 # Command Deck
 
-A personal daily execution tracker. Dark command-deck UI, live timeline with a
+A personal daily execution tracker. Command-deck UI with a **light default and a
+dark toggle** (remembered per device, no flash on load), a live timeline with a
 "right now" callout, auto-saving checkboxes/counters/notes, automatic midnight
 day-rollover, a history view with a Sunday-aware streak, and a "notes for
-tomorrow" field that carries forward to the top of the next day.
+tomorrow" field that carries forward to the top of the next day. Fully
+**mobile-optimised** — big tap targets, no-zoom inputs, one-handed friendly.
 
 Built with **Next.js (App Router) + TypeScript + Tailwind CSS + Prisma**, backed
 by **Postgres** (Vercel Postgres / Neon) so data survives across devices and

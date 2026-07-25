@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useDay } from "@/hooks/useDay";
 import TimelineBar from "@/components/TimelineBar";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   TARGETS,
   doneCount,
@@ -98,6 +99,7 @@ export default function Home() {
           <div className="date-sub">{longDateLabel(dateKey)}</div>
         </div>
         <div className="header-right">
+          <ThemeToggle />
           <Link href="/history" className="nav-link">
             History →
           </Link>

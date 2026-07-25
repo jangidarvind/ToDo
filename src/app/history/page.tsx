@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   TARGETS,
   localDateKey,
@@ -101,6 +102,7 @@ export default function History() {
           <div className="date-sub">Every logged day</div>
         </div>
         <div className="header-right">
+          <ThemeToggle />
           <Link href="/" className="nav-link">
             ← Today
           </Link>
